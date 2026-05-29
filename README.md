@@ -4,47 +4,6 @@ A Single Page Application inspirada en la serie **Rick and Morty**, construida c
 
 ---
 
-## 📊 Diagrama de Flujo (Mermaid)
-
-```mermaid
-flowchart TD
-    A[Iniciar la SPA<br/>Cargar index.html] --> B[DOMContentLoaded]
-    B --> C[loadNavbar()]
-
-    C --> D[router()]
-    D --> E{¿Ruta válida?}
-    E -- Sí --> F{¿Es /?}
-    F -- Sí --> G[renderHome]
-    G --> H[loadHTMLhome.html]
-    H --> I[fetch API /character<br/>create cards<br/>localStorage<br/>events Edit/Delete]
-    
-    F -- No --> J[render página específica<br/>(Episodios / Locaciones / Contactos / About)]
-    J --> K[loadHTML(archivo.html)]
-    K --> L[API según ruta<br/>(ej. /episode, /location, etc.)]
-    L --> M[create cards<br/>render en #content]
-
-    D --> E
-    E -- No --> N[render 404]
-
-    %% Navegación SPA
-    I --> O[addEventListener click data-link]
-    O --> P[navigateTo(url)]
-    P --> Q[history.pushState() + router()]
-
-    %% Botones globales
-    B --> R[btnfun() → eventos Edit/Remove + localStorage]
-    R --> S[addCharacters() → formulario local + localStorage]
-
-    %% Flujo adicional (opcional)
-    T[popstate] --> U[router()]
-
-    style A fill:#f9f,stroke:#333
-    style D fill:#bbf,stroke:#333
-    style E fill:#bbf,stroke:#333
-```
-
----
-
 ## 🚀 Features
 
 - Exploración de personajes
