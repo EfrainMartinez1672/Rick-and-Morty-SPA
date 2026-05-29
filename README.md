@@ -1,91 +1,111 @@
 # Rick and Morty SPA
 
-A Single Page Application inspired by the **Rick and Morty** series, built with Vanilla JavaScript using the public Rick and Morty API.
+A Single Page Application inspirada en la serie **Rick and Morty**, construida con **Vanilla JavaScript** y la API pública de Rick and Morty.
+
+---
+
+## 📊 Diagrama de Flujo (Mermaid)
+
+```mermaid
+flowchart TD
+    A[Iniciar la SPA<br/>Cargar index.html] --> B[DOMContentLoaded]
+    B --> C[loadNavbar()]
+
+    C --> D[router()]
+    D --> E{¿Ruta válida?}
+    E -- Sí --> F{¿Es /?}
+    F -- Sí --> G[renderHome()]
+    G --> H[loadHTML(home.html)]
+    H --> I[fetch API /character<br/>create cards<br/>localStorage<br/>events Edit/Delete]
+    
+    F -- No --> J[render página específica<br/>(Episodios / Locaciones / Contactos / About)]
+    J --> K[loadHTML(archivo.html)]
+    K --> L[API según ruta<br/>(ej. /episode, /location, etc.)]
+    L --> M[create cards<br/>render en #content]
+
+    D --> E
+    E -- No --> N[render 404]
+
+    %% Navegación SPA
+    I --> O[addEventListener click data-link]
+    O --> P[navigateTo(url)]
+    P --> Q[history.pushState() + router()]
+
+    %% Botones globales
+    B --> R[btnfun() → eventos Edit/Remove + localStorage]
+    R --> S[addCharacters() → formulario local + localStorage]
+
+    %% Flujo adicional (opcional)
+    T[popstate] --> U[router()]
+
+    style A fill:#f9f,stroke:#333
+    style D fill:#bbf,stroke:#333
+    style E fill:#bbf,stroke:#333
+```
+
+---
 
 ## 🚀 Features
 
-* Character exploration
-* Search characters by name
-* Dynamic filters
-* Pagination system
-* Detailed character information
-* REST API consumption
-* Responsive design
-* Modular JavaScript architecture
+- Exploración de personajes
+- Búsqueda de personajes por nombre
+- Filtros dinámicos
+- Sistema de paginación
+- Información detallada de personajes
+- Consumo de API REST
+- Diseño responsivo
+- Arquitectura modular de JavaScript
 
-## 🛠️ Technologies Used
+## 🛠️ Tecnologías Usadas
 
-* HTML5
-* CSS3
-* Vanilla JavaScript
-* Rick and Morty API
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Rick and Morty API
 
-## 📦 Installation
-
-Clone the repository:
+## 📦 Instalación
 
 ```bash
 git clone https://github.com/EfrainMartinez1672/Rick-and-Morty-SPA.git
-```
-
-Go to the project folder:
-
-```bash
 cd Rick-and-Morty-SPA
 ```
 
-Open the `index.html` file in your browser or use an extension like Live Server.
+Abre el archivo `index.html` en tu navegador o usa una extensión como **Live Server**.
 
-## 📁 Project Structure
+## 📁 Estructura del Proyecto
 
-```bash
+```
 Rick-and-Morty-SPA/
-│
 ├── assets/
 ├── css/
 ├── js/
 ├── index.html
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
-## 🌐 API Used
+## 🌐 API Utilizada
 
-This project uses the public Rick and Morty API:
+Esta aplicación usa la **Rick and Morty API** oficial:
+- https://rickandmortyapi.com
 
-https://rickandmortyapi.com
+Proporciona información sobre:
+- Personajes
+- Episodios
+- Locaciones
 
-The API provides information about:
+## 🎯 Objetivo del Proyecto
 
-* Characters
-* Episodes
-* Locations
+Practicar:
+- Manipulación del DOM
+- Consumo de API
+- Programación asíncrona con `fetch`
+- Organización modular de código
+- Manejo de eventos
+- Desarrollo de Single Page Application (SPA)
 
-## 🎯 Project Goal
+## 👨‍💻 Autor
 
-The purpose of this project is to practice:
+Desarrollado por **Efraín Martínez**.
 
-* DOM manipulation
-* API consumption
-* Asynchronous programming with `fetch`
-* Modular code organization
-* Event handling
-* SPA development
-
-## 📸 Preview
-
-You can add screenshots of the project here.
-
-```md
-![preview](./assets/preview.png)
-```
-
-## 👨‍💻 Author
-
-Developed by Efraín Martínez.
-
-GitHub:
-https://github.com/EfrainMartinez1672
-
-## 📄 License
-
-This project is intended for educational and practice purposes.
+- GitHub: [https://github.com/EfrainMartinez1672](https://github.com/EfrainMartinez1672)

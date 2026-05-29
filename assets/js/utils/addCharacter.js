@@ -25,7 +25,7 @@ export function addCharacters() {
                         >
 
                         <div class="card-body">
-                            <h3 class="name">${name}</h3>
+                            <h3 class="name">${name + "(NEW)"}</h3>
                             <p>
                                 <strong>Status:</strong>
                                 <span class="status">${status}</span>
@@ -36,6 +36,7 @@ export function addCharacters() {
                             </p>
                         </div>
                         <button class="Edit" data-id="${nuevoId}">✏️</button>
+                        <button class="delete" data-id="${nuevoId}">X</button>
                     </div>
                 </article>
                 `;

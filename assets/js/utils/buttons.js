@@ -23,7 +23,6 @@ export function btnfun() {
                 statusEdit.contentEditable = "false";
                 speciesEdit.contentEditable = "false";
                 event.target.textContent = "✏️";
-                console.log("adios")
 
                 let dateSaves = JSON.parse(localStorage.getItem("myEdits")) || {};
 
@@ -40,7 +39,6 @@ export function btnfun() {
                 speciesEdit.contentEditable = "true"
 
                 event.target.textContent = "💾";
-                console.log("hola")
             } 
         }
 
@@ -50,13 +48,22 @@ export function btnfun() {
 
             let newClass = personajeEdit.className;
 
-            let dateSaves = JSON.parse(localStorage.getItem("deleted")) || {}
-            console.log(newClass)
-            dateSaves[personajeID] = {
-                class: newClass,
-            }
+            try {
+                let dateSaves = {};
+                try {
+                    dateSaves = JSON.parse(localStorage.getItem("deleted")) || {};
+                } catch (e) {
+                    console.warn("Datos previos corruptos en deleted, creando nuevo objeto.");
+                }
+                
+                dateSaves[personajeID] = {
+                    class: newClass,
+                };
 
-            localStorage.setItem("deleted", JSON.stringify(dateSaves));
+                localStorage.setItem("deleted", JSON.stringify(dateSaves));
+            } catch (error) {
+                console.error("Error al guardar en localStorage: ", error);
+            }
         }
     });
 

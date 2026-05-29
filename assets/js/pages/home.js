@@ -1,5 +1,5 @@
 import { loadHTML } from '../utils/helpers.js';
-import { getInfo } from '../services/api.js'; // CAMBIO 1: Importas tu nueva función
+import { getInfo } from '../services/api.js';
 import { characterCard } from '../components/characterCard.js';
 
 /**
@@ -11,14 +11,12 @@ export async function renderHome() {
     
     const container = document.getElementById('characters-container');
     
-    // CAMBIO 2: Llamas a getInfo pidiéndole específicamente los personajes
     const characters = await getInfo('character'); 
     
     container.innerHTML = characters
         .map(character => characterCard(character))
         .join('');
-
-    // --- A PARTIR DE AQUÍ TU CÓDIGO ES EXACTAMENTE EL MISMO ---
+        
     let edits = JSON.parse(localStorage.getItem("myEdits"));
     let newCharacter = JSON.parse(localStorage.getItem("newCharacters"));
     let deleted = JSON.parse(localStorage.getItem("deleted"));
