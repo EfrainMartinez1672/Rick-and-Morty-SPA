@@ -1,0 +1,32 @@
+<section>
+    <h1>Rick and Morty Characters</h1>
+    <form id="add-character-form">
+        <h3>Add New Character</h3>
+        <div class="from-group">
+            <label for="addName">Name:</label>
+            <input type="text" id="addName" placeholder="Ej: Efrain">
+        </div>
+
+        <div class="from-group">
+            <label for="addUrl">Url:</label>
+            <input type="url" id="addUrl" placeholder="Ej: https://batman.com/imagen.jpg">
+        </div>
+
+        <div class="from-group">
+            <label for="addStatus">Status:</label>
+            <select id="addStatus">
+                <option value="Alive">Alive</option>
+                <option value="Dead">Dead</option>
+                <option value="unknown">unknown</option>
+            </select>
+        </div>
+
+        <div class="from-group">
+            <label for="addSpecies">Species</label>
+            <input type="text" id="addSpecies" placeholder="Ej: saiyajin">
+        </div>
+
+        <button type="submit">➕</button>
+    </form>    
+    <div id="characters-container" class="grid"></div>
+</section>
