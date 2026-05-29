@@ -14,8 +14,8 @@ flowchart TD
     C --> D[router()]
     D --> E{¿Ruta válida?}
     E -- Sí --> F{¿Es /?}
-    F -- Sí --> G[renderHome()]
-    G --> H[loadHTML(home.html)]
+    F -- Sí --> G[renderHome]
+    G --> H[loadHTMLhome.html]
     H --> I[fetch API /character<br/>create cards<br/>localStorage<br/>events Edit/Delete]
     
     F -- No --> J[render página específica<br/>(Episodios / Locaciones / Contactos / About)]
